@@ -503,3 +503,12 @@ This project is provided for **educational and experimental purposes only**.
 Released under the [MIT License](LICENSE) © 2026 FIQTOR
 
 <p align="center">Made with ☕ and the DANA Business API (SNAP) docs</p>
+
+---
+
+## ☕ Support Developer
+
+If you find this project helpful, consider supporting the developer:
+
+- **Saweria:** https://saweria.co/fiqtor
+- **Buy Me a Coffee:** https://buymeacoffee.com/fiqtor
