@@ -15,39 +15,39 @@
   <img src="https://img.shields.io/badge/status-experimental-orange.svg" alt="Experimental">
 </p>
 
-> 💳 An **experimental** full-stack playground for the **DANA Business API**
+> An **experimental** full-stack playground for the **DANA Business API**
 > (Indonesian SNAP/QRIS standard) — create QRIS payments, poll status, refund,
 > disburse to bank, receive webhooks, and watch a live operator dashboard update
 > in real time.
 >
-> 🧪 Ships in **mock mode** by default, so you can explore the entire payment
+> Ships in **mock mode** by default, so you can explore the entire payment
 > lifecycle **without any credentials**.
 
 ---
 
-## 📚 Table of contents
+## Table of contents
 
-- [✨ Features](#-features)
-- [🖼 Screenshots](#-screenshots)
-- [🏗 Architecture](#-architecture)
-- [🧰 Tech stack](#-tech-stack)
-- [🚀 Quick start](#-quick-start)
-- [🔁 Payment lifecycle](#-payment-lifecycle)
-- [💾 Persistence (MySQL / SQLite)](#-persistence-mysql--sqlite)
-- [🐳 Docker](#-docker)
-- [🔎 Connection self-test](#-connection-self-test)
-- [🔐 Going live (sandbox / production)](#-going-live-sandbox--production)
-- [📡 API reference](#-api-reference)
-- [🗂 Project structure](#-project-structure)
-- [🧪 Available scripts](#-available-scripts)
-- [✅ Testing](#-testing)
-- [🤝 Contributing](#-contributing)
-- [⚠️ Disclaimer](#️-disclaimer)
-- [📄 License](#-license)
+- [ Features](#-features)
+- [ Screenshots](#-screenshots)
+- [ Architecture](#-architecture)
+- [ Tech stack](#-tech-stack)
+- [ Quick start](#-quick-start)
+- [ Payment lifecycle](#-payment-lifecycle)
+- [ Persistence (MySQL / SQLite)](#-persistence-mysql--sqlite)
+- [ Docker](#-docker)
+- [ Connection self-test](#-connection-self-test)
+- [ Going live (sandbox / production)](#-going-live-sandbox--production)
+- [ API reference](#-api-reference)
+- [ Project structure](#-project-structure)
+- [ Available scripts](#-available-scripts)
+- [ Testing](#-testing)
+- [ Contributing](#-contributing)
+- [ Disclaimer](#️-disclaimer)
+- [ License](#-license)
 
 ---
 
-## ✨ Features
+## Features
 
 | Area | What you get |
 | --- | --- |
@@ -57,7 +57,7 @@
 
 ---
 
-## 🖼 Screenshots
+## Screenshots
 
 > These are high-fidelity **UI mockups** (embedded as SVG). The QR codes are
 > **real, scannable** QRIS payloads, the DANA mark is the official brand logo,
@@ -75,7 +75,7 @@
 
 ---
 
-## 🏗 Architecture
+## Architecture
 
 ![Architecture](docs/screenshots/architecture.svg)
 
@@ -85,7 +85,7 @@ QRIS calls, and webhook verification. Live updates flow back over SSE.
 
 ---
 
-## 🧰 Tech stack
+## Tech stack
 
 **Backend**
 
@@ -107,7 +107,7 @@ QRIS calls, and webhook verification. Live updates flow back over SSE.
 
 ---
 
-## 🚀 Quick start
+## Quick start
 
 **Requirements:** Node.js **≥ 20** (developed on 24) and npm.
 
@@ -128,15 +128,15 @@ npm run keygen                # generates an RSA keypair in backend/certs
 npm run dev
 ```
 
-Then open **<http://localhost:5173>** 🎉
+Then open **<http://localhost:5173>** 
 
-> ✅ Because `DANA_MOCK_MODE=true` by default, no DANA credentials are needed.
+> Because `DANA_MOCK_MODE=true` by default, no DANA credentials are needed.
 > Create payments, "pay" them via the simulation controls, and fire webhooks —
 > entirely offline.
 
 ---
 
-## 🔁 Payment lifecycle
+## Payment lifecycle
 
 ```text
 ┌──────────────┐   POST /api/payments    ┌──────────────────┐   POST qr-mpm-generate   ┌──────────┐
@@ -157,7 +157,7 @@ Then open **<http://localhost:5173>** 🎉
 
 ---
 
-## 💾 Persistence (MySQL / SQLite)
+## Persistence (MySQL / SQLite)
 
 By default the project uses an **in-memory store** (zero setup). To persist
 transactions across restarts, enable the **Sequelize** backend:
@@ -197,7 +197,7 @@ curl -s http://localhost:4000/api/webhooks/config | jq .data.storage
 
 ---
 
-## 🐳 Docker
+## Docker
 
 Run the whole stack (MySQL + backend + frontend) with one command:
 
@@ -219,7 +219,7 @@ docker compose up --build
 
 ---
 
-## 🔎 Connection self-test
+## Connection self-test
 
 Before blaming your integration, validate your setup:
 
@@ -233,7 +233,7 @@ requests a real access token — printing **exactly** what passed or failed.
 
 ---
 
-## 🔐 Going live (sandbox / production)
+## Going live (sandbox / production)
 
 DANA's sandbox is **not** credential-free — it's a real environment with sandbox-specific
 keys. You need a **Partner ID**, **Client ID**, **Client Secret**, and an **RSA keypair**.
@@ -291,12 +291,12 @@ curl -s http://localhost:4000/api/webhooks/config | jq
 Look for `"mockMode": false`, `"hasPrivateKey": true`, `"hasPublicKey": true`,
 and `"hasClientSecret": true`.
 
-📖 Full walkthrough: [`docs/SANDBOX-SETUP.md`](docs/SANDBOX-SETUP.md) ·
+ Full walkthrough: [`docs/SANDBOX-SETUP.md`](docs/SANDBOX-SETUP.md) ·
 SNAP details: [`docs/DANA-API-MAPPING.md`](docs/DANA-API-MAPPING.md)
 
 ---
 
-## 📡 API reference
+## API reference
 
 Base URL: `http://localhost:4000/api`
 
@@ -311,7 +311,7 @@ Base URL: `http://localhost:4000/api`
 | `POST` | `/payments/:ref/query` | Poll DANA for the latest status |
 | `POST` | `/payments/:ref/cancel` | Cancel a pending payment |
 | `POST` | `/payments/:ref/refund` | Refund a payment (full or partial) |
-| `POST` | `/payments/:ref/simulate` | 🧪 Force a status (mock mode only) |
+| `POST` | `/payments/:ref/simulate` | Force a status (mock mode only) |
 | `GET` | `/payments/stats` | Aggregate stats |
 
 ### Disbursements
@@ -330,7 +330,7 @@ Base URL: `http://localhost:4000/api`
 | `GET` | `/webhooks/config` | Current configuration, key status & storage backend |
 | `GET` | `/events` | Server-Sent Events stream (live updates) |
 
-> 📮 A ready-to-import **Postman collection** lives at
+> A ready-to-import **Postman collection** lives at
 > [`docs/postman_collection.json`](docs/postman_collection.json).
 
 <details>
@@ -360,7 +360,7 @@ curl -X POST http://localhost:4000/api/payments \
 
 ---
 
-## 🗂 Project structure
+## Project structure
 
 ```
 dana-payment-experiment/
@@ -402,7 +402,7 @@ dana-payment-experiment/
 
 ---
 
-## 🧪 Available scripts
+## Available scripts
 
 **Root**
 
@@ -438,7 +438,7 @@ dana-payment-experiment/
 
 ---
 
-## ✅ Testing
+## Testing
 
 57 tests covering signature math, the store (memory **and** SQLite/Sequelize),
 the DANA service, and every endpoint (via Supertest):
@@ -466,22 +466,22 @@ The suite runs fully **offline in mock mode** — no credentials or network need
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the
 [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
 
 Ideas that would make great first PRs:
 
-- 🧑💼 Add an **operator authentication** layer
-- 🔔 Add **balance inquiry** (`/v1.0/emoney/balance-inquiry`)
-- 📦 Add **database migrations** (replace `sync({ alter })`)
-- 📸 Real UI screenshots via Playwright
-- 🌐 Internationalization (EN/ID)
+- Add an **operator authentication** layer
+- Add **balance inquiry** (`/v1.0/emoney/balance-inquiry`)
+- Add **database migrations** (replace `sync({ alter })`)
+- Real UI screenshots via Playwright
+- Internationalization (EN/ID)
 
 ---
 
-## ⚠️ Disclaimer
+## Disclaimer
 
 This project is provided for **educational and experimental purposes only**.
 
@@ -498,15 +498,15 @@ This project is provided for **educational and experimental purposes only**.
 
 ---
 
-## 📄 License
+## License
 
 Released under the [MIT License](LICENSE) © 2026 FIQTOR
 
-<p align="center">Made with ☕ and the DANA Business API (SNAP) docs</p>
+<p align="center">Made with and the DANA Business API (SNAP) docs</p>
 
 ---
 
-## ☕ Support Developer
+## Support Developer
 
 If you find this project helpful, consider supporting the developer:
 
